@@ -2,24 +2,24 @@ import type { DataRecord } from "@/types/electoral";
 
 
 // Edit these 3 values to change the entire color palette globally.
-export const BRAND_PRIMARY = "#18a0e0";   // Blue
-export const BRAND_SECONDARY = "#95c320"; // Green
-export const BRAND_DARK = "#282828";       // Dark (used for national / no-data)
+export const BRAND_PRIMARY = "#29A9D6";   // Blue
+export const BRAND_SECONDARY = "#A6C63A"; // Green
+export const BRAND_DARK = "#3F3F3F";       // Dark (used for national / no-data)
 
 // Default fill when no variable is selected or no data available
-export const COLOR_DEFAULT = "#d1d5db";   // neutral gray
+export const COLOR_DEFAULT = "#8C8C8C";   // neutral gray
 export const COLOR_NATIONAL = BRAND_DARK;
-export const COLOR_NO_DATA = "#e5e7eb";
+export const COLOR_NO_DATA = "#F2E8D5";
 
 // Categorical palette derived from brand colors + intermediate shades
 const CATEGORICAL_PALETTE = [
   BRAND_PRIMARY,
   BRAND_SECONDARY,
   "#0f7ab0",  // darker blue
-  "#6d9018",  // darker green
+  "#6F8F2F",  // darker green
   "#4fc3f2",  // lighter blue
   "#c5e066",  // lighter green
-  "#0a4d70",  // deep blue
+  "#0B4F6C",  // deep blue
   "#3d5200",  // deep green
 ];
 

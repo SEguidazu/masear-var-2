@@ -3,9 +3,9 @@
 
 /* ── Brand Tokens ─────────────────────────────────────────────── */
 :root {
-  --brand-primary: #18a0e0;
-  --brand-secondary: #95c320;
-  --brand-dark: #282828;
+  --brand-primary: #29A9D6;
+  --brand-secondary: #A6C63A;
+  --brand-dark: #3F3F3F;
 
   --bg-page: #f8f9fa;
   --bg-surface: #ffffff;
@@ -15,8 +15,8 @@
   --text-secondary: #4a5568;
   --text-muted: #718096;
 
-  --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
-  --shadow-md: 0 4px 16px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.05);
   --radius: 10px;
 
   font-family: "Inter Variable", system-ui, sans-serif;
@@ -25,8 +25,14 @@
   background: var(--bg-page);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { min-height: 100dvh; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  min-height: 100dvh;
+}
 
 /* ── Layout ───────────────────────────────────────────────────── */
 .app-layout {
@@ -38,8 +44,8 @@ body { min-height: 100dvh; }
 .app-header {
   background: var(--brand-dark);
   color: #fff;
-  padding: 20px 32px 18px;
-  border-bottom: 3px solid var(--brand-primary);
+  padding: 0.5rem 1rem 0.45rem;
+  border-bottom: 2px solid var(--brand-primary);
 }
 
 .header-brand {
@@ -49,24 +55,23 @@ body { min-height: 100dvh; }
 }
 
 .header-dot {
-  width: 12px;
-  height: 12px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
 }
 
 .header-title {
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: -0.3px;
   color: #fff;
 }
 
 .header-sub {
-  margin-top: 4px;
-  margin-left: 22px;
-  font-size: 0.82rem;
-  color: rgba(255,255,255,.6);
+  margin-left: 18px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .app-main {
@@ -98,6 +103,10 @@ body { min-height: 100dvh; }
   border-bottom: 1px solid var(--border);
 }
 
+.sidebar-section:first-child {
+  padding: 0.5rem 0.25rem;
+}
+
 .sidebar-section--grow {
   flex: 1;
   border-bottom: none;
@@ -113,14 +122,14 @@ body { min-height: 100dvh; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px 16px;
+  padding: 0.4rem;
   position: relative;
   overflow: hidden;
 }
 
 .app-footer {
   background: var(--brand-dark);
-  color: rgba(255,255,255,.45);
+  color: rgba(255, 255, 255, 0.45);
   text-align: center;
   padding: 8px;
   font-size: 0.72rem;
@@ -148,20 +157,41 @@ body { min-height: 100dvh; }
   animation: spin 0.8s linear infinite;
 }
 
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 /* ── System Tabs ──────────────────────────────────────────────── */
 .system-tabs {
   width: 100%;
   background: var(--bg-page);
   border-radius: 8px;
-  padding: 3px;
+  padding: 0.25rem;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.system-tabs button {
+  padding: 0.25rem 1rem;
 }
 
 .system-tab[data-state="active"] {
   background: var(--brand-primary);
   color: #fff;
   box-shadow: none;
+}
+
+.system-tab[data-state="active"] .system-icon {
+  filter: invert(100%) sepia(100%) grayscale(100%) brightness(150%);
+}
+
+.system-icon {
+  width: 2rem;
+  aspect-ratio: 1;
+  margin-right: 0.25rem;
 }
 
 /* ── Filter Labels ────────────────────────────────────────────── */
@@ -182,7 +212,18 @@ body { min-height: 100dvh; }
 }
 
 .variable-trigger {
+  width: 100%;
+  padding: 0.5rem;
   font-size: 0.82rem;
+}
+
+.variable-content {
+  background-color: var(--bg-surface);
+}
+
+.variable-item {
+  margin: 0.15rem 0;
+  padding: 0.35rem 1.8rem 0.35rem 0.5rem;
 }
 
 /* ── Province Selector ────────────────────────────────────────── */
@@ -208,7 +249,9 @@ body { min-height: 100dvh; }
   font-size: 0.82rem;
   cursor: pointer;
   border-left: 3px solid transparent;
-  transition: background 0.1s ease, border-color 0.15s ease;
+  transition:
+    background 0.1s ease,
+    border-color 0.15s ease;
   color: var(--text-secondary);
   border-radius: 0 6px 6px 0;
   margin-bottom: 1px;
@@ -243,7 +286,7 @@ body { min-height: 100dvh; }
 /* ── Map Container ────────────────────────────────────────────── */
 .map-container {
   width: 100%;
-  max-width: 480px;
+  max-width: 240px;
   flex-shrink: 0;
 }
 
@@ -254,7 +297,9 @@ body { min-height: 100dvh; }
 }
 
 .map-container svg path {
-  transition: fill 0.25s ease, opacity 0.15s ease;
+  transition:
+    fill 0.25s ease,
+    opacity 0.15s ease;
 }
 
 .map-container svg path:hover {
@@ -279,7 +324,12 @@ body { min-height: 100dvh; }
   animation: fadeIn 0.15s ease;
 }
 
-@keyframes fadeIn { from { opacity: 0; transform: translateX(-50%) translateY(-4px); } }
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-4px);
+  }
+}
 
 /* ── Legend ──────────────────────────────────────────────────── */
 .map-legend {
@@ -322,7 +372,7 @@ body { min-height: 100dvh; }
   height: 14px;
   border-radius: 3px;
   flex-shrink: 0;
-  border: 1px solid rgba(0,0,0,.08);
+  border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .legend-label {
@@ -374,6 +424,7 @@ body { min-height: 100dvh; }
   border: none;
   flex-shrink: 0;
   margin-top: 2px;
+  padding: 0.2rem 0.6rem;
   color: #fff;
 }
 
@@ -397,7 +448,9 @@ body { min-height: 100dvh; }
   padding: 8px 10px;
   border-left: 3px solid transparent;
   border-radius: 0 6px 6px 0;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
 }
 
 .info-field--highlighted {

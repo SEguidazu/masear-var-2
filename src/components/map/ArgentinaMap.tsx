@@ -1,6 +1,6 @@
 import { useRef, useEffect, type MouseEvent } from "react";
 import { SVG_ID_TO_NAME } from "@/constants/provinces";
-import { COLOR_DEFAULT, COLOR_NO_DATA, BRAND_PRIMARY } from "@/lib/colors";
+import { COLOR_DEFAULT, COLOR_NO_DATA, BRAND_PRIMARY, BRAND_DARK } from "@/lib/colors";
 import ArgentinaSVGRaw from "@/assets/argentina.svg?raw";
 
 interface ArgentinaMapProps {
@@ -37,11 +37,11 @@ export function ArgentinaMap({
 
       (el as SVGElement & { style: CSSStyleDeclaration }).style.fill = fill;
       (el as SVGElement & { style: CSSStyleDeclaration }).style.stroke = isSelected
-        ? BRAND_PRIMARY
+        ? BRAND_DARK
         : "#ffffff";
       (el as SVGElement & { style: CSSStyleDeclaration }).style.strokeWidth = isSelected
-        ? "2"
-        : "0.8";
+        ? "1.6"
+        : "0.4";
       (el as SVGElement & { style: CSSStyleDeclaration }).style.cursor =
         provinceName !== "Islas Malvinas" ? "pointer" : "default";
     }

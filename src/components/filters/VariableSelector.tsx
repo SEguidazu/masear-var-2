@@ -1,6 +1,7 @@
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -34,12 +35,14 @@ export function VariableSelector({
         <SelectTrigger id="variable-select" className="variable-trigger">
           <SelectValue placeholder="Seleccionar variable…" />
         </SelectTrigger>
-        <SelectContent>
-          {variables.map((v) => (
-            <SelectItem key={v} value={v}>
-              {formatKey(v)}
-            </SelectItem>
-          ))}
+        <SelectContent className="variable-content">
+          <SelectGroup>
+            {variables.map((v) => (
+              <SelectItem key={v} value={v} className="variable-item">
+                {formatKey(v)}
+              </SelectItem>
+            ))}
+          </SelectGroup>
         </SelectContent>
       </Select>
     </div>
@@ -56,7 +59,7 @@ function getVariableKeys(records: ElectoralRecord[]): string[] {
       records.some((r) => {
         const v = (r as Record<string, unknown>)[k];
         return v !== "" && v !== null && v !== undefined;
-      })
+      }),
   );
 }
 

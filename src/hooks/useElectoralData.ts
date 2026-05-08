@@ -16,9 +16,6 @@ export function useElectoralData(): UseElectoralDataResult {
   useEffect(() => {
     let cancelled = false;
 
-    setLoading(true);
-    setError(null);
-
     fetchElectoralData()
       .then((result) => {
         if (!cancelled) {
