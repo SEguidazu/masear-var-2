@@ -30,6 +30,7 @@
   margin: 0;
   padding: 0;
 }
+
 body {
   min-height: 100dvh;
 }
@@ -109,7 +110,6 @@ body {
 
 .sidebar-section--grow {
   flex: 1;
-  border-bottom: none;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -196,7 +196,6 @@ body {
 
 /* ── Filter Labels ────────────────────────────────────────────── */
 .filter-label {
-  display: block;
   font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -237,6 +236,7 @@ body {
 
 .province-scroll {
   flex: 1;
+  max-height: 256px;
   height: 100%;
 }
 
@@ -541,5 +541,21 @@ body {
 
   .info-scroll {
     height: 400px;
+  }
+
+  .system-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 370px) {
+  .header-title {
+    font-size: 1rem;
+  }
+
+  .system-tabs {
+    flex-direction: column;
+    flex-wrap: wrap;
   }
 }
