@@ -3,9 +3,9 @@
 
 /* ── Brand Tokens ─────────────────────────────────────────────── */
 :root {
-  --brand-primary: #29A9D6;
-  --brand-secondary: #A6C63A;
-  --brand-dark: #3F3F3F;
+  --brand-primary: #29a9d6;
+  --brand-secondary: #a6c63a;
+  --brand-dark: #3f3f3f;
 
   --bg-page: #f8f9fa;
   --bg-surface: #ffffff;
@@ -299,7 +299,12 @@ body {
 .map-container svg path {
   transition:
     fill 0.25s ease,
+    filter 0.2s ease,
     opacity 0.15s ease;
+}
+
+.map-container svg path.map-province--selected {
+  filter: brightness(0.8) saturate(1.1);
 }
 
 .map-container svg path:hover {
