@@ -1,6 +1,6 @@
 import { useRef, useEffect, type MouseEvent } from "react";
 import { SVG_ID_TO_NAME } from "@/constants/provinces";
-import { COLOR_DEFAULT, COLOR_NO_DATA, BRAND_PRIMARY, BRAND_DARK } from "@/lib/colors";
+import { COLOR_DEFAULT, BRAND_DARK } from "@/lib/colors";
 import ArgentinaSVGRaw from "@/assets/argentina.svg?raw";
 
 interface ArgentinaMapProps {
@@ -24,26 +24,25 @@ export function ArgentinaMap({
     if (!svg) return;
 
     for (const [svgId, provinceName] of Object.entries(SVG_ID_TO_NAME)) {
-      if (svgId === "1982") continue;
-
       const el = svg.querySelector<SVGElement>(`#${CSS.escape(svgId)}`);
       if (!el) continue;
 
-      const isSelected = selectedProvince === provinceName;
-      const fill =
+      // Malvinas follows Tierra del Fuego logic
+      const effectiveName =
         provinceName === "Islas Malvinas"
-          ? COLOR_NO_DATA
-          : (colorMap[provinceName] ?? COLOR_DEFAULT);
+          ? "Tierra del Fuego AIAS"
+          : provinceName;
+
+      const isSelected = selectedProvince === effectiveName;
+      const fill = colorMap[effectiveName] ?? COLOR_DEFAULT;
 
       (el as SVGElement & { style: CSSStyleDeclaration }).style.fill = fill;
-      (el as SVGElement & { style: CSSStyleDeclaration }).style.stroke = isSelected
-        ? BRAND_DARK
-        : "#ffffff";
-      (el as SVGElement & { style: CSSStyleDeclaration }).style.strokeWidth = isSelected
-        ? "1.6"
-        : "0.4";
+      (el as SVGElement & { style: CSSStyleDeclaration }).style.stroke =
+        isSelected ? BRAND_DARK : "#ffffff";
+      (el as SVGElement & { style: CSSStyleDeclaration }).style.strokeWidth =
+        isSelected ? "1.6" : "0.4";
       (el as SVGElement & { style: CSSStyleDeclaration }).style.cursor =
-        provinceName !== "Islas Malvinas" ? "pointer" : "default";
+        "pointer";
     }
   });
 
@@ -51,14 +50,17 @@ export function ArgentinaMap({
     const path = target.closest<SVGElement>("[id]");
     if (!path) return null;
     const id = path.id;
-    if (!id || id === "1982" || id === "Layer_1_1_" || id === "Layer_2")
-      return null;
+    if (!id || id === "Layer_1_1_" || id === "Layer_2") return null;
+
+    // Malvinas acts as Tierra del Fuego
+    if (id === "1982") return "Tierra del Fuego AIAS";
+
     return SVG_ID_TO_NAME[id] ?? null;
   }
 
   function handleClick(e: MouseEvent<HTMLDivElement>) {
     const name = getProvinceName(e.target as Element);
-    if (name && name !== "Islas Malvinas") {
+    if (name) {
       onProvinceSelect(name);
     }
   }
