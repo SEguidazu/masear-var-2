@@ -20,11 +20,23 @@ export default function App() {
   const [selectedProvince, setSelectedProvince] = useState<string | null>(null);
   const [hoveredProvince, setHoveredProvince] = useState<string | null>(null);
 
-  // Get records for the active system
-  const records = useMemo<ElectoralRecord[]>(() => {
-    if (!data) return [];
-    return data[system] as ElectoralRecord[];
+  // Get records and glossary metadata for the active system
+  const activeSystemData = useMemo(() => {
+    if (!data) return { records: [] as ElectoralRecord[], glossaryRecord: null as ElectoralRecord | null };
+
+    const systemRecords = data[system] as ElectoralRecord[];
+    const glossaryRecord =
+      systemRecords.find((record) => isGlossaryRecord(record)) ?? null;
+    const records = systemRecords.filter((record) => !isGlossaryRecord(record));
+
+    return { records, glossaryRecord };
   }, [data, system]);
+
+  const records = useMemo<ElectoralRecord[]>(() => {
+    return activeSystemData.records;
+  }, [activeSystemData.records]);
+
+  const glossaryRecord = activeSystemData.glossaryRecord;
 
   // Reset variable when system changes
   function handleSystemChange(newSystem: SystemType) {
@@ -126,6 +138,7 @@ export default function App() {
           <aside className="sidebar sidebar--right">
             <InfoPanel
               record={selectedRecord}
+              glossaryRecord={glossaryRecord}
               selectedVariable={selectedVariable}
               system={system}
               provinceName={selectedProvince}
@@ -147,4 +160,9 @@ export default function App() {
       </div>
     </TooltipProvider>
   );
+}
+
+function isGlossaryRecord(record: ElectoralRecord): boolean {
+  const province = String((record as Record<string, unknown>)["Provincia"] ?? "");
+  return province.trim().toLowerCase() === "glosario";
 }
