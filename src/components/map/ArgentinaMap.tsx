@@ -1,4 +1,4 @@
-import { useRef, useEffect, type MouseEvent } from "react";
+import { useRef, type MouseEvent, useLayoutEffect } from "react";
 import { SVG_ID_TO_NAME } from "@/constants/provinces";
 import { COLOR_DEFAULT, BRAND_DARK } from "@/lib/colors";
 import ArgentinaSVGRaw from "@/assets/argentina.svg?raw";
@@ -19,7 +19,7 @@ export function ArgentinaMap({
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Apply fill colors to SVG paths imperatively
-  useEffect(() => {
+  useLayoutEffect(() => {
     const svg = containerRef.current?.querySelector<SVGSVGElement>("svg");
     if (!svg) return;
 

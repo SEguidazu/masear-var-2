@@ -1,26 +1,25 @@
 import type { DataRecord } from "@/types/electoral";
 
-
 // Edit these 3 values to change the entire color palette globally.
-export const BRAND_PRIMARY = "#29A9D6";   // Blue
+export const BRAND_PRIMARY = "#29A9D6"; // Blue
 export const BRAND_SECONDARY = "#A6C63A"; // Green
-export const BRAND_DARK = "#3F3F3F";       // Dark (used for national / no-data)
+export const BRAND_DARK = "#3F3F3F"; // Dark (used for national / no-data)
 
 // Default fill when no variable is selected or no data available
-export const COLOR_DEFAULT = "#8C8C8C";   // neutral gray
+export const COLOR_DEFAULT = "#8C8C8C"; // neutral gray
 export const COLOR_NATIONAL = BRAND_DARK;
-export const COLOR_NO_DATA = "#F2E8D5";
+export const COLOR_NO_DATA = "#D9D9D9";
 
 // Categorical palette derived from brand colors + intermediate shades
 const CATEGORICAL_PALETTE = [
   BRAND_PRIMARY,
   BRAND_SECONDARY,
-  "#0f7ab0",  // darker blue
-  "#6F8F2F",  // darker green
-  "#4fc3f2",  // lighter blue
-  "#c5e066",  // lighter green
-  "#0B4F6C",  // deep blue
-  "#3d5200",  // deep green
+  "#0f7ab0", // darker blue
+  "#6F8F2F", // darker green
+  "#4fc3f2", // lighter blue
+  "#c5e066", // lighter green
+  "#0B4F6C", // deep blue
+  "#3d5200", // deep green
 ];
 
 /**
@@ -29,7 +28,7 @@ const CATEGORICAL_PALETTE = [
  */
 export function buildColorMap(
   records: DataRecord[],
-  variable: string
+  variable: string,
 ): Record<string, string> {
   if (!variable) return {};
 
@@ -83,7 +82,7 @@ export function buildColorMap(
  */
 export function buildLegend(
   records: DataRecord[],
-  variable: string
+  variable: string,
 ): { value: string; color: string }[] {
   const colorMap = buildColorMap(records, variable);
   const seen = new Map<string, string>();
@@ -114,9 +113,7 @@ function hexToRgb(hex: string): [number, number, number] {
 function rgbToHex(r: number, g: number, b: number): string {
   return (
     "#" +
-    [r, g, b]
-      .map((v) => Math.round(v).toString(16).padStart(2, "0"))
-      .join("")
+    [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")
   );
 }
 
